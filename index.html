@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#d90f0f">
+<title>Mi Energía</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <section id="splash"><div class="logo"></div><h1>MI ENERGÍA</h1><p>ENTRENA TUS METAS</p></section>
+
+  <section id="login" hidden>
+    <div class="stage">
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <div class="aura"><i></i><i></i><i></i><div class="logo"></div></div>
+      <h1>MI ENERGÍA</h1>
+      <p>Tus finanzas, tu agenda y tus metas en un solo lugar</p>
+      <ul><li>Ahorro</li><li>Agenda</li><li>Metas</li><li>Archivos</li></ul>
+    </div>
+    <div class="panel">
+      <div id="welcome" class="stack">
+        <button class="btn" id="goLogin">Ingresar</button>
+        <button class="btn ghost" id="goRegister">Crear cuenta</button>
+        <button class="btn face" id="faceBtn">⛶ Abrir con escaneo de cara</button>
+        <small>🔒 Tus datos se quedan en tu dispositivo</small>
+      </div>
+      <form id="loginForm" class="stack" hidden>
+        <button type="button" class="back">← Volver</button>
+        <h2>Ingresar</h2>
+        <input name="user" placeholder="Usuario" autocomplete="username" autocapitalize="none" required>
+        <div class="pass"><input name="pass" type="password" placeholder="Contraseña" autocomplete="current-password" required><button type="button" class="eye" aria-label="Mostrar contraseña">👁</button></div>
+        <button class="btn">Entrar</button>
+      </form>
+      <form id="regForm" class="stack" hidden>
+        <button type="button" class="back">← Volver</button>
+        <h2>Crear cuenta</h2>
+        <input name="user" placeholder="Usuario" autocomplete="username" autocapitalize="none" maxlength="20" required>
+        <div class="pass"><input name="pass" type="password" placeholder="Contraseña (mínimo 8)" autocomplete="new-password" minlength="8" required><button type="button" class="eye" aria-label="Mostrar contraseña">👁</button></div>
+        <div class="pass"><input name="pass2" type="password" placeholder="Repite la contraseña" autocomplete="new-password" required><button type="button" class="eye" aria-label="Mostrar contraseña">👁</button></div>
+        <button class="btn">Crear mi cuenta</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="main" hidden>
+    <header><button class="avatar" id="avatar" title="Mi perfil"></button><div class="who"><small id="today"></small><h2 id="hello"></h2></div><button class="icon" id="lockBtn" title="Cerrar sesión">🔒</button></header>
+    <div id="view"></div>
+    <nav id="nav">
+      <button data-v="inicio"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg><span>Inicio</span></button>
+      <button data-v="dinero"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M15 12.5h6"/></svg><span>Dinero</span></button>
+      <button data-v="agenda"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18"/></svg><span>Agenda</span></button>
+      <button data-v="metas"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><span>Metas</span></button>
+      <button data-v="archivos"><svg viewBox="0 0 24 24"><path d="M3 6h6l2 3h10v11H3z"/></svg><span>Archivos</span></button>
+      <button data-v="ajustes"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg><span>Ajustes</span></button>
+    </nav>
+  </section>
+
+  <div id="bio" class="modal" hidden>
+    <div class="box">
+      <div class="scanicon">🙂</div>
+      <h3>Activa tu biometría</h3>
+      <p>Registra tu rostro para entrar sin escribir la contraseña. Mira de frente y parpadea.</p>
+      <button class="btn" id="bioYes">Registrar mi rostro</button>
+      <button type="button" class="link" id="bioNo">Ahora no</button>
+    </div>
+  </div>
+  <div id="scan" class="modal" hidden>
+    <div class="box">
+      <div class="cam"><video id="video" autoplay muted playsinline></video><i></i><span class="laser"></span><div id="result" class="orb" hidden></div></div>
+      <div class="meter"><i id="scanFill"></i></div>
+      <p id="scanMsg">Escaneando…</p>
+      <button type="button" id="scanCancel" class="link">Cancelar</button>
+    </div>
+  </div>
+  <div id="charge" hidden><div class="ki"><div class="logo"></div></div><b id="pct">0%</b><div class="meter"><i id="fill"></i></div><p id="chargeMsg"></p></div>
+  <div id="toast" hidden></div>
+</div>
+<!-- Librería de reconocimiento facial (se ejecuta en tu navegador) -->
+<script defer src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/dist/face-api.js"></script>
+<script defer src="face.js"></script>
+<script defer src="app.js"></script>
+</body>
+</html>
